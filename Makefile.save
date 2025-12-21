@@ -1,0 +1,25 @@
+
+
+CXX = g++
+CXXFLAGS = -Wall -Wextra -std=c++17 -O2
+
+
+SENDER_SRC = sender.cpp bitvec.cpp crc16.cpp manchester.cpp error.cpp
+RECEIVER_SRC = receiver.cpp bitvec.cpp crc16.cpp manchester.cpp netutil.cpp
+
+
+SENDER_BIN = sender
+RECEIVER_BIN = receiver
+
+all: $(SENDER_BIN) $(RECEIVER_BIN)
+
+
+$(SENDER_BIN):
+<	>$(CXX) $(CXXFLAGS) $(SENDER_SRC) -o $(SENDER_BIN)
+
+$(RECEIVER_BIN):
+<TAB>$(CXX) $(CXXFLAGS) $(RECEIVER_SRC) -o $(RECEIVER_BIN)
+
+
+clean:
+<TAB>rm -f $(SENDER_BIN) $(RECEIVER_BIN)
